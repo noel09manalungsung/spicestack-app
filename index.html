@@ -7,8 +7,8 @@
     <title>SpiceStack</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <script type="module" crossorigin src="./assets/index-CjLlfTsJ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dg7dEbdV.css">
+    <script type="module" crossorigin src="./assets/index-CJ_LgGhN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-VNpR3Rul.css">
   </head>
   <body>
     <div class="messages">
@@ -123,25 +123,14 @@
             <li>Large exports run to the end of the search, in batches</li>
             <li>Every export kept in your account, to download any time</li>
           </ul>
-          <fieldset class="periods">
-            <legend class="muted">Billing</legend>
-            <label class="period">
-              <input type="radio" name="buy-period" id="buy-period-yearly" value="yearly" checked />
-              <span><strong>Yearly</strong> <span class="badge">2 months free</span>
-                <span class="muted" id="buy-price-yearly"></span></span>
-            </label>
-            <label class="period">
-              <input type="radio" name="buy-period" id="buy-period-monthly" value="monthly" />
-              <span><strong>Monthly</strong> <span class="muted" id="buy-price-monthly"></span></span>
-            </label>
-          </fieldset>
+          <p><strong>$19 a month</strong> or <strong>$190 a year</strong> (2 months free).</p>
           <button type="button" id="buy-checkout" class="button primary tall">Continue to checkout</button>
-          <p class="muted small-note">No account needed: after paying, we email you a link to sign in. Checkout and billing by Paddle, with a 14-day money-back guarantee.</p>
+          <p class="muted small-note">No account needed: after paying, we email you a link to sign in. Checkout and billing by Gumroad, with a 14-day money-back guarantee.</p>
           <p class="muted small-note">Already have an account? <a href="#/account?upgrade">Sign in first</a></p>
         </div>
         <div id="buy-done" class="stack" role="status" hidden>
-          <h1>You're on Pro</h1>
-          <p id="buy-done-text"></p>
+          <h1>Finish paying in the Gumroad tab</h1>
+          <p>After you pay, we email a sign-in link to the address you used at checkout. Your account is on Pro from the start.</p>
           <p class="muted">Open the link in this browser. It signs you in, asks you to choose a password, and connects the SpiceStack extension.</p>
           <p class="muted small-note">No email after a few minutes? Check your spam folder, or write to <a href="mailto:support@labuyo.app">support@labuyo.app</a>.</p>
         </div>
@@ -327,7 +316,7 @@
             <div class="row-between"><span class="muted">Plan</span><span id="plan-status"></span></div>
             <div class="row-between"><span class="muted">Extension</span><span id="extension-status"></span></div>
           </div>
-          <!-- Shown only when payments are on (PADDLE in lib/config.ts); filled in by billing-view.ts. -->
+          <!-- Shown only when payments are on (GUMROAD in lib/config.ts); filled in by billing-view.ts. -->
           <div id="billing" class="panel stack" hidden>
             <h2>Plan</h2>
             <div id="billing-free" class="stack" hidden>
@@ -336,24 +325,21 @@
                 <li>Unlimited leads, with no daily limit (Free saves 100 per UTC day)</li>
                 <li>Large exports run to the end of the search, in batches</li>
               </ul>
-              <fieldset class="periods">
-                <legend class="muted">Billing</legend>
-                <label class="period">
-                  <input type="radio" name="pro-period" id="period-yearly" value="yearly" checked />
-                  <span><strong>Yearly</strong> <span class="badge">2 months free</span>
-                    <span class="muted" id="price-yearly"></span></span>
-                </label>
-                <label class="period">
-                  <input type="radio" name="pro-period" id="period-monthly" value="monthly" />
-                  <span><strong>Monthly</strong> <span class="muted" id="price-monthly"></span></span>
-                </label>
-              </fieldset>
+              <p><strong>$19 a month</strong> or <strong>$190 a year</strong> (2 months free).</p>
               <button id="upgrade" class="button primary fit">Upgrade to Pro</button>
-              <p class="muted">Checkout and billing by Paddle. Cancel any time from this page.</p>
+              <p class="muted">Checkout and billing by Gumroad, with a 14-day money-back guarantee. Cancel any time from this page.</p>
+              <form id="license-form" class="stack" novalidate>
+                <label for="license-key" class="muted">Already bought Pro? Paste the license key from your Gumroad receipt.</label>
+                <div class="license-row">
+                  <input id="license-key" name="license-key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+                  <button type="submit" id="activate-license" class="button fit">Activate</button>
+                </div>
+              </form>
             </div>
             <div id="billing-pro" class="stack" hidden>
               <div class="row-between"><span class="muted">Subscription</span><span id="billing-status"></span></div>
-              <div class="row-between" id="billing-date-row"><span class="muted" id="billing-date-label">Renews on</span><span id="billing-date"></span></div>
+              <div class="row-between" id="billing-period-row"><span class="muted">Billing</span><span id="billing-period"></span></div>
+              <div class="row-between" id="billing-date-row"><span class="muted">Pro until</span><span id="billing-date"></span></div>
               <button id="manage-subscription" class="button fit">Manage subscription</button>
             </div>
             <p id="billing-progress" class="muted" role="status"></p>
