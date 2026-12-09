@@ -7,6 +7,12 @@
     <title>SpiceStack</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- GitHub Pages cannot send X-Frame-Options, so a framed copy (clickjacking) is
+         hidden here instead. A sandbox that blocks this script also blocks the app. -->
+    <style>html.framed{display:none!important}</style>
+    <script>
+      if (window.top !== window.self) document.documentElement.classList.add('framed');
+    </script>
     <script type="module" crossorigin src="./assets/index-CJ_LgGhN.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-VNpR3Rul.css">
   </head>
