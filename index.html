@@ -13,8 +13,8 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-DhRW4krz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CvrfUzkJ.css">
+    <script type="module" crossorigin src="./assets/index-Db28ygXY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyttG8jG.css">
   </head>
   <body>
     <div class="messages">
@@ -206,7 +206,7 @@
             <li><strong>Set Apollo tabs at once,</strong> inside the All option. Each tab exports its own batch, so 3 tabs finish about three times sooner than 1. The default is 3. Above 3 the box warns you: more tabs look less like a person to Apollo. With 1 tab, batches run one after another in a single tab, and no second tab opens.</li>
             <li><strong>Check the button, then start.</strong> It names the tabs, for example "Export 6,155 leads in 3 tabs". Click it.</li>
             <li><strong>Let it work.</strong> SpiceStack opens new Apollo tabs in the background and never changes your own tab. SpiceStack adds up Apollo's # Employees ranges from the largest companies down into batches of up to 2,500 leads, for example 10001+ together with 5001-10000, so every tab starts on a batch at once. Only a range with more than 2,500 on its own is split into custom company sizes. If a batch turns out to have more than 2,500, it is split before anything is lost. Without the counts, the first tab tries company sizes to find the batches, and more tabs open as they are found. Each tab closes when its batch is done and nothing else is waiting. Keep Chrome open and leave the tabs alone. If you close one, its batch goes back in the queue for another tab. If you close them all, the export pauses.</li>
-            <li><strong>Follow it on the dashboard.</strong> Go to Exports and open the export to see each batch and its status. A paused export shows Continue, on the dashboard and in the export box, and can be continued another day, with the number of tabs now set under Apollo tabs at once in the box. Stop ends it for good and keeps the leads saved so far.</li>
+            <li><strong>Follow it on the dashboard.</strong> Go to Exports and open the export to see each batch and its status. A paused export can be continued another day: press Continue in the export box, or open the ⋯ menu next to the export on the dashboard, with the number of tabs now set under Apollo tabs at once in the box. Stop ends it for good and keeps the leads saved so far.</li>
             <li><strong>Download.</strong> When it finishes, use Download all on the export for one file. You can also download any batch on its own, or tick several batches and use Download selected to get them in one file. In the Exports list, tick several exports to download them as one file (a lead found in two exports is included once) or to delete them together. To take a whole month, set Started to This month or Last month and tick the box at the top of the list.</li>
           </ol>
           <p class="muted">On the free plan the box offers only Leads to export, up to today's free leads (100 a day), in the tab you are on.</p>
@@ -287,50 +287,76 @@
           </div>
         </form>
 
-        <section id="view-exports" class="stack" hidden>
-          <div class="row-between wrap">
-            <div>
-              <h1>Exports</h1>
-              <p class="muted">Every export from the extension. Click a large export to see its batches.</p>
+        <section id="view-exports" class="stack exports-page" hidden>
+          <div class="page-head">
+            <h1>Exports</h1>
+            <p class="muted">Every export from the extension. Click a large export to see its batches.</p>
+          </div>
+          <div class="toolbar" id="list-filters">
+            <div class="toolbar-filters">
+              <input type="search" class="input sm" id="name-search" placeholder="Filter exports..." aria-label="Filter exports by name" />
+              <!-- The chosen filters; the buttons below set them (filter-controls.ts). -->
+              <input type="hidden" id="date-filter" value="all" />
+              <input type="hidden" id="date-from" value="" />
+              <input type="hidden" id="date-to" value="" />
+              <input type="hidden" id="status-filter" value="" />
+              <span class="chip-wrap">
+                <button type="button" class="filter-chip" id="date-chip" aria-haspopup="dialog" aria-expanded="false" aria-controls="date-panel">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 5.3v5.4M5.3 8h5.4"></path></svg>Started<span class="chip-sep" aria-hidden="true"></span><span class="chip-badge" id="date-chip-value">Any time</span>
+                </button>
+                <div class="popover date-panel" id="date-panel" role="dialog" aria-label="Filter by start date" hidden>
+                  <div class="presets" role="group" aria-label="Periods">
+                    <button type="button" data-period="all">Any time</button>
+                    <button type="button" data-period="today">Today</button>
+                    <button type="button" data-period="week">Last 7 days</button>
+                    <button type="button" data-period="month">This month</button>
+                    <button type="button" data-period="last-month">Last month</button>
+                  </div>
+                  <div class="calendar-side">
+                    <calendar-range months="2" id="date-calendar" first-day-of-week="1">
+                      <svg slot="previous" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Previous month"><path d="M15 18l-6-6 6-6"></path></svg>
+                      <svg slot="next" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-label="Next month"><path d="M9 18l6-6-6-6"></path></svg>
+                      <div class="months">
+                        <calendar-month></calendar-month>
+                        <calendar-month offset="1"></calendar-month>
+                      </div>
+                    </calendar-range>
+                    <div class="panel-foot">
+                      <span class="muted" id="date-picked">Pick a start and an end day</span>
+                      <span class="row">
+                        <button type="button" class="button outline sm" id="date-cancel">Cancel</button>
+                        <button type="button" class="button primary sm" id="date-apply" disabled>Apply</button>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </span>
+              <span class="chip-wrap">
+                <button type="button" class="filter-chip" id="status-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="status-menu">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 5.3v5.4M5.3 8h5.4"></path></svg>Status<span class="chip-sep" aria-hidden="true"></span><span class="chip-badges" id="status-chip-value"></span>
+                </button>
+                <div class="popover menu status-menu" id="status-menu" role="menu" aria-label="Filter by status" hidden>
+                  <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" data-status="active"><span class="check" aria-hidden="true"></span>In progress<span class="facet"></span></button>
+                  <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" data-status="finished"><span class="check" aria-hidden="true"></span>Done<span class="facet"></span></button>
+                  <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" data-status="stopped"><span class="check" aria-hidden="true"></span>Stopped<span class="facet"></span></button>
+                  <div class="menu-sep" id="status-clear-sep"></div>
+                  <button type="button" class="menu-item center" id="status-clear" hidden>Clear filters</button>
+                </div>
+              </span>
+              <button type="button" class="button ghost sm" id="clear-filters" hidden>Reset<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path></svg></button>
             </div>
-            <div class="row">
-              <label class="inline muted">File type
-                <select id="file-type">
+            <div class="toolbar-end">
+              <span id="updated" class="muted updated"></span>
+              <label class="select-label">
+                <span class="sr-only">File type</span>
+                <select id="file-type" class="select sm" aria-label="File type">
                   <option value="csv">CSV</option>
                   <option value="xlsx">Excel</option>
                   <option value="json">JSON</option>
                 </select>
               </label>
-              <button id="refresh" class="button">Refresh</button>
-              <span id="updated" class="muted updated"></span>
+              <button id="refresh" class="button outline sm">Refresh</button>
             </div>
-          </div>
-          <div class="row wrap filters" id="list-filters">
-            <input type="search" id="name-search" placeholder="Search names" aria-label="Search exports by name" />
-            <label class="inline muted">Started
-              <select id="date-filter">
-                <option value="all">Any time</option>
-                <option value="today">Today</option>
-                <option value="week">Last 7 days</option>
-                <option value="month">This month</option>
-                <option value="last-month">Last month</option>
-                <option value="custom">Custom dates</option>
-              </select>
-            </label>
-            <span class="inline muted" id="date-range" hidden>
-              <input type="date" id="date-from" aria-label="Started from" />
-              to
-              <input type="date" id="date-to" aria-label="Started up to and including" />
-            </span>
-            <label class="inline muted">Status
-              <select id="status-filter">
-                <option value="all">All</option>
-                <option value="active">In progress</option>
-                <option value="finished">Done</option>
-                <option value="stopped">Stopped</option>
-              </select>
-            </label>
-            <button class="clear-filters" id="clear-filters" hidden>Clear filters</button>
           </div>
           <!-- Offered at the moment of need: a signed-in free account with nothing left today. -->
           <div id="upgrade-card" class="panel stack upgrade-card" hidden>
@@ -348,14 +374,14 @@
             <div class="bulk-bar list-bar" id="bulk-bar" hidden>
               <span id="bulk-count"></span>
               <span class="row end">
-                <button class="button" id="bulk-clear">Clear</button>
-                <button class="button primary" id="bulk-download">Download selected</button>
-                <button class="button danger" id="bulk-delete">Delete selected</button>
+                <button class="button ghost sm" id="bulk-clear">Clear</button>
+                <button class="button outline sm destructive-text" id="bulk-delete">Delete selected</button>
+                <button class="button primary sm" id="bulk-download">Download selected</button>
               </span>
             </div>
             <table>
               <thead>
-                <tr><th class="pick-cell"><input type="checkbox" class="pick" id="pick-all-exports" aria-label="Select all exports" /></th><th>Name</th><th>Status</th><th>Leads</th><th>Started</th><th class="right">Actions</th></tr>
+                <tr><th class="pick-cell"><input type="checkbox" class="pick" id="pick-all-exports" aria-label="Select all exports" /></th><th>Name</th><th>Status</th><th>Leads</th><th>Started</th><th class="right"><span class="sr-only">Actions</span></th></tr>
               </thead>
               <tbody id="list"></tbody>
             </table>
