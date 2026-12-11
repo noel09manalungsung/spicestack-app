@@ -13,8 +13,8 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-CgdYikhM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CSsKycj7.css">
+    <script type="module" crossorigin src="./assets/index-DhRW4krz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CvrfUzkJ.css">
   </head>
   <body>
     <div class="messages">
@@ -206,8 +206,8 @@
             <li><strong>Set Apollo tabs at once,</strong> inside the All option. Each tab exports its own batch, so 3 tabs finish about three times sooner than 1. The default is 3. Above 3 the box warns you: more tabs look less like a person to Apollo. With 1 tab, batches run one after another in a single tab, and no second tab opens.</li>
             <li><strong>Check the button, then start.</strong> It names the tabs, for example "Export 6,155 leads in 3 tabs". Click it.</li>
             <li><strong>Let it work.</strong> SpiceStack opens new Apollo tabs in the background and never changes your own tab. SpiceStack adds up Apollo's # Employees ranges from the largest companies down into batches of up to 2,500 leads, for example 10001+ together with 5001-10000, so every tab starts on a batch at once. Only a range with more than 2,500 on its own is split into custom company sizes. If a batch turns out to have more than 2,500, it is split before anything is lost. Without the counts, the first tab tries company sizes to find the batches, and more tabs open as they are found. Each tab closes when its batch is done and nothing else is waiting. Keep Chrome open and leave the tabs alone. If you close one, its batch goes back in the queue for another tab. If you close them all, the export pauses.</li>
-            <li><strong>Follow it on the dashboard.</strong> Go to Exports and open the export to see each batch and its status. A paused export shows Continue, on the dashboard and in the export box, and can be continued another day. Stop ends it for good and keeps the leads saved so far.</li>
-            <li><strong>Download.</strong> When it finishes, use Download all on the export for one file. You can also download any batch on its own, or tick several batches and use Download selected to get them in one file. In the Exports list, tick several exports to download them as one file (a lead found in two exports is included once) or to delete them together.</li>
+            <li><strong>Follow it on the dashboard.</strong> Go to Exports and open the export to see each batch and its status. A paused export shows Continue, on the dashboard and in the export box, and can be continued another day, with the number of tabs now set under Apollo tabs at once in the box. Stop ends it for good and keeps the leads saved so far.</li>
+            <li><strong>Download.</strong> When it finishes, use Download all on the export for one file. You can also download any batch on its own, or tick several batches and use Download selected to get them in one file. In the Exports list, tick several exports to download them as one file (a lead found in two exports is included once) or to delete them together. To take a whole month, set Started to This month or Last month and tick the box at the top of the list.</li>
           </ol>
           <p class="muted">On the free plan the box offers only Leads to export, up to today's free leads (100 a day), in the tab you are on.</p>
         </section>
@@ -301,17 +301,36 @@
                   <option value="json">JSON</option>
                 </select>
               </label>
-              <label class="inline muted">Status
-                <select id="status-filter">
-                  <option value="all">All</option>
-                  <option value="active">In progress</option>
-                  <option value="finished">Done</option>
-                  <option value="stopped">Stopped</option>
-                </select>
-              </label>
               <button id="refresh" class="button">Refresh</button>
               <span id="updated" class="muted updated"></span>
             </div>
+          </div>
+          <div class="row wrap filters" id="list-filters">
+            <input type="search" id="name-search" placeholder="Search names" aria-label="Search exports by name" />
+            <label class="inline muted">Started
+              <select id="date-filter">
+                <option value="all">Any time</option>
+                <option value="today">Today</option>
+                <option value="week">Last 7 days</option>
+                <option value="month">This month</option>
+                <option value="last-month">Last month</option>
+                <option value="custom">Custom dates</option>
+              </select>
+            </label>
+            <span class="inline muted" id="date-range" hidden>
+              <input type="date" id="date-from" aria-label="Started from" />
+              to
+              <input type="date" id="date-to" aria-label="Started up to and including" />
+            </span>
+            <label class="inline muted">Status
+              <select id="status-filter">
+                <option value="all">All</option>
+                <option value="active">In progress</option>
+                <option value="finished">Done</option>
+                <option value="stopped">Stopped</option>
+              </select>
+            </label>
+            <button class="clear-filters" id="clear-filters" hidden>Clear filters</button>
           </div>
           <!-- Offered at the moment of need: a signed-in free account with nothing left today. -->
           <div id="upgrade-card" class="panel stack upgrade-card" hidden>
@@ -319,7 +338,7 @@
             <p class="muted">Pro has no daily limit and exports whole searches over 2,500 results, in up to 20 tabs. The free allowance resets at 00:00 UTC.</p>
             <button id="upgrade-card-button" class="button primary fit">Upgrade to Pro</button>
           </div>
-          <p id="filter-empty" class="panel muted" hidden>No exports with this status.</p>
+          <p id="filter-empty" class="panel muted" hidden>No exports match these filters.</p>
           <div id="empty" class="panel stack" hidden>
             <h2>No exports yet</h2>
             <p class="muted">Open an Apollo people search, press "Export leads" at the bottom right, and the export appears here while it runs.</p>
