@@ -13,8 +13,8 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-DD4mfx7t.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B0SJ2yyJ.css">
+    <script type="module" crossorigin src="./assets/index-CgdYikhM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CSsKycj7.css">
   </head>
   <body>
     <div class="messages">
@@ -112,7 +112,7 @@
     <div id="buy-screen" class="center-screen" hidden>
       <div class="auth-card stack">
         <span class="brand">
-          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
 <rect width="28" height="28" rx="7" fill="#D0262D"></rect>
 <path d="M14 8l8 4-8 4-8-4z" fill="#fff" stroke="#fff" stroke-linejoin="round"></path>
 <path d="M6.8 15.6L14 19.2l7.2-3.6M6.8 19.6L14 23.2l7.2-3.6" fill="none" stroke="#fff"
@@ -148,7 +148,7 @@
       <div class="welcome-inner" id="welcome-inner">
         <div class="row-between" id="welcome-top">
           <span class="brand">
-            <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
 <rect width="28" height="28" rx="7" fill="#D0262D"></rect>
 <path d="M14 8l8 4-8 4-8-4z" fill="#fff" stroke="#fff" stroke-linejoin="round"></path>
 <path d="M6.8 15.6L14 19.2l7.2-3.6M6.8 19.6L14 23.2l7.2-3.6" fill="none" stroke="#fff"
@@ -188,6 +188,29 @@
             <p class="muted">The button sits at the bottom right of Apollo's page. Download as CSV, Excel or JSON.</p>
           </li>
         </ol>
+        <section class="panel stack" id="guide-large">
+          <h2>Export a whole search over 2,500 results, in several tabs (Pro)</h2>
+          <p class="muted">Apollo shows at most 2,500 results for one search. SpiceStack splits a larger search into batches by company size and exports several batches at the same time, each in its own Apollo tab.</p>
+          <h3>Before you export</h3>
+          <ul class="collects">
+            <li><strong>Untick every range under # Employees</strong> to export the whole search. Ticked ranges limit the export to those ranges.</li>
+            <li><strong>Prefer Predefined Range under # Employees.</strong> A custom range works best when one end sits on an Apollo range, for example 20+ or 1-500: SpiceStack uses Apollo's ranges for the rest. A custom range with both ends inside Apollo's ranges, such as 150-700, still works, but batches then take longer to find.</li>
+            <li><strong>Choose Net New, Total or Saved first.</strong> SpiceStack exports the table you are on.</li>
+            <li><strong>Keep the export tabs awake.</strong> In Chrome, open Settings, then Performance, and add app.apollo.io under "Always keep these sites active". Keep the computer awake until the export finishes.</li>
+          </ul>
+          <h3>Step by step</h3>
+          <ol class="collects">
+            <li><strong>Sign in with your Pro account.</strong> Click the SpiceStack icon: the popup should say Pro plan. If it says Free, open Account on this site and paste the license key from your Gumroad receipt.</li>
+            <li><strong>Open your Apollo people search</strong> and press <strong>Export leads</strong> at the bottom right. The box shows how many leads the search has.</li>
+            <li><strong>Under How many leads, choose All.</strong> This option appears only when the search has more than 2,500 results. The line below it says how the batches will be made. If it says the # Employees counts were not seen, open the # Employees filter in Apollo's filter list once, so SpiceStack can read the counts Apollo shows there.</li>
+            <li><strong>Set Apollo tabs at once,</strong> inside the All option. Each tab exports its own batch, so 3 tabs finish about three times sooner than 1. The default is 3. Above 3 the box warns you: more tabs look less like a person to Apollo. With 1 tab, batches run one after another in a single tab, and no second tab opens.</li>
+            <li><strong>Check the button, then start.</strong> It names the tabs, for example "Export 6,155 leads in 3 tabs". Click it.</li>
+            <li><strong>Let it work.</strong> SpiceStack opens new Apollo tabs in the background and never changes your own tab. SpiceStack adds up Apollo's # Employees ranges from the largest companies down into batches of up to 2,500 leads, for example 10001+ together with 5001-10000, so every tab starts on a batch at once. Only a range with more than 2,500 on its own is split into custom company sizes. If a batch turns out to have more than 2,500, it is split before anything is lost. Without the counts, the first tab tries company sizes to find the batches, and more tabs open as they are found. Each tab closes when its batch is done and nothing else is waiting. Keep Chrome open and leave the tabs alone. If you close one, its batch goes back in the queue for another tab. If you close them all, the export pauses.</li>
+            <li><strong>Follow it on the dashboard.</strong> Go to Exports and open the export to see each batch and its status. A paused export shows Continue, on the dashboard and in the export box, and can be continued another day. Stop ends it for good and keeps the leads saved so far.</li>
+            <li><strong>Download.</strong> When it finishes, use Download all on the export for one file. You can also download any batch on its own, or tick several batches and use Download selected to get them in one file. In the Exports list, tick several exports to download them as one file (a lead found in two exports is included once) or to delete them together.</li>
+          </ol>
+          <p class="muted">On the free plan the box offers only Leads to export, up to today's free leads (100 a day), in the tab you are on.</p>
+        </section>
         <div class="two-col">
           <section class="panel stack">
             <h2>Free, or with an account</h2>
@@ -303,9 +326,17 @@
             <a class="button primary fit" href="https://app.apollo.io/#/people" target="_blank" rel="noopener noreferrer">Open Apollo people search</a>
           </div>
           <div class="table-box" id="list-box">
+            <div class="bulk-bar list-bar" id="bulk-bar" hidden>
+              <span id="bulk-count"></span>
+              <span class="row end">
+                <button class="button" id="bulk-clear">Clear</button>
+                <button class="button primary" id="bulk-download">Download selected</button>
+                <button class="button danger" id="bulk-delete">Delete selected</button>
+              </span>
+            </div>
             <table>
               <thead>
-                <tr><th>Name</th><th>Status</th><th>Leads</th><th>Started</th><th class="right">Actions</th></tr>
+                <tr><th class="pick-cell"><input type="checkbox" class="pick" id="pick-all-exports" aria-label="Select all exports" /></th><th>Name</th><th>Status</th><th>Leads</th><th>Started</th><th class="right">Actions</th></tr>
               </thead>
               <tbody id="list"></tbody>
             </table>
