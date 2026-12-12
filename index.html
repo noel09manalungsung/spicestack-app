@@ -13,8 +13,8 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-9nxC7rFx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DyttG8jG.css">
+    <script type="module" crossorigin src="./assets/index-0nkN3anG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-rvyVk2i_.css">
   </head>
   <body>
     <div class="messages">
@@ -23,8 +23,8 @@
     </div>
 
     <!-- Signed out: sign in, create an account, reset a password. -->
-    <div id="auth-screen" class="center-screen" hidden>
-      <div class="auth-card">
+    <div id="auth-screen" class="center-screen sd-page" hidden>
+      <div class="card auth-card">
         <a class="brand" href="#/welcome">
           <svg width="32" height="32" viewBox="0 0 28 28" aria-hidden="true">
 <rect width="28" height="28" rx="7" fill="#D0262D"></rect>
@@ -42,31 +42,31 @@
         </div>
 
         <form id="sign-in-form" class="stack" method="post" action="#" novalidate>
-          <button type="button" class="button google" data-google>
+          <button type="button" class="button outline google" data-google>
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
             Continue with Google</button>
           <p class="divider muted"><span>or with email</span></p>
           <label class="field">Email
-            <input id="sign-in-email" name="email" type="email" autocomplete="username" required />
+            <input id="sign-in-email" class="input" name="email" type="email" autocomplete="username" required />
           </label>
           <label class="field">Password
-            <input id="sign-in-password" name="password" type="password" autocomplete="current-password" required />
+            <input id="sign-in-password" class="input" name="password" type="password" autocomplete="current-password" required />
           </label>
           <button type="submit" class="button primary">Sign in</button>
-          <button type="button" id="show-reset" class="button fit">Forgot password?</button>
+          <button type="button" id="show-reset" class="button outline">Forgot password?</button>
         </form>
 
         <form id="sign-up-form" class="stack" method="post" action="#" novalidate hidden>
-          <button type="button" class="button google" data-google>
+          <button type="button" class="button outline google" data-google>
             <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
             Continue with Google</button>
           <p class="divider muted"><span>or with email</span></p>
           <p class="muted">We will email you a link to confirm your address.</p>
           <label class="field">Email
-            <input id="sign-up-email" name="email" type="email" autocomplete="username" required />
+            <input id="sign-up-email" class="input" name="email" type="email" autocomplete="username" required />
           </label>
           <label class="field">Password (8 or more characters)
-            <input id="sign-up-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
+            <input id="sign-up-password" class="input" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
           </label>
           <button type="submit" class="button primary">Create account</button>
         </form>
@@ -74,34 +74,34 @@
         <form id="reset-form" class="stack" method="post" action="#" novalidate hidden>
           <p class="muted">We will email you a link to choose a new password.</p>
           <label class="field">Email
-            <input id="reset-email" name="email" type="email" autocomplete="username" required />
+            <input id="reset-email" class="input" name="email" type="email" autocomplete="username" required />
           </label>
           <button type="submit" class="button primary">Send reset link</button>
-          <button type="button" id="back-to-sign-in" class="button fit">Back to sign in</button>
+          <button type="button" id="back-to-sign-in" class="button outline">Back to sign in</button>
         </form>
 
         <!-- Shown when an email link has expired or was already used. -->
         <form id="resend-form" class="stack" method="post" action="#" novalidate hidden>
           <p class="muted">We will email you a new link to confirm your address.</p>
           <label class="field">Email
-            <input id="resend-email" name="email" type="email" autocomplete="username" required />
+            <input id="resend-email" class="input" name="email" type="email" autocomplete="username" required />
           </label>
           <button type="submit" class="button primary">Send a new confirmation link</button>
-          <button type="button" id="resend-to-reset" class="button fit">Was it a password reset link?</button>
+          <button type="button" id="resend-to-reset" class="button outline">Was it a password reset link?</button>
         </form>
       </div>
-      <a class="button" href="#/welcome">New to SpiceStack? See how it works</a>
+      <a class="button outline sm" href="#/welcome">New to SpiceStack? See how it works</a>
       <p class="muted">By using SpiceStack you accept the <a href="https://labuyo.app/terms/" target="_blank" rel="noopener">Terms</a> and <a href="https://labuyo.app/privacy/" target="_blank" rel="noopener">Privacy policy</a>.</p>
     </div>
 
     <!-- Shown after opening a password-reset link, and after a buyer's first sign-in link. -->
-    <div id="new-password-screen" class="center-screen" hidden>
-      <form id="new-password-form" class="auth-card stack" method="post" action="#" novalidate hidden>
+    <div id="new-password-screen" class="center-screen sd-page" hidden>
+      <form id="new-password-form" class="card auth-card" method="post" action="#" novalidate hidden>
         <h1 id="new-password-title">Choose a new password</h1>
         <p id="new-password-intro" class="muted" hidden></p>
         <input id="new-password-user" name="email" type="email" autocomplete="username" hidden />
         <label class="field">New password (8 or more characters)
-          <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
+          <input id="new-password" class="input" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
         </label>
         <button type="submit" class="button primary">Save new password</button>
       </form>
@@ -109,8 +109,8 @@
 
     <!-- #/upgrade while signed out (the extension's Upgrade button): pay first, sign in by
          email after. See buy.ts. -->
-    <div id="buy-screen" class="center-screen" hidden>
-      <div class="auth-card stack">
+    <div id="buy-screen" class="center-screen sd-page" hidden>
+      <div class="card auth-card">
         <span class="brand">
           <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
 <rect width="28" height="28" rx="7" fill="#D0262D"></rect>
@@ -132,7 +132,7 @@
           <p><strong>$19 a month</strong> or <strong>$190 a year</strong> (2 months free).</p>
           <button type="button" id="buy-checkout" class="button primary">Continue to checkout</button>
           <p class="muted small-note">No account needed: after paying, we email you a link to sign in. Checkout and billing by Gumroad, with a 14-day money-back guarantee.</p>
-          <a class="button fit" href="#/account?upgrade">Already have an account? Sign in first</a>
+          <a class="button outline" href="#/account?upgrade">Already have an account? Sign in first</a>
         </div>
         <div id="buy-done" class="stack" role="status" hidden>
           <h1>Finish paying in the Gumroad tab</h1>
@@ -145,7 +145,7 @@
 
     <!-- First run: opened by the extension right after install. -->
     <div id="welcome-screen" class="welcome" hidden>
-      <div class="welcome-inner" id="welcome-inner">
+      <div class="welcome-inner sd-page" id="welcome-inner">
         <div class="row-between" id="welcome-top">
           <span class="brand">
             <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
@@ -158,25 +158,25 @@
 </svg>
             SpiceStack
           </span>
-          <a class="button" href="#/exports">Skip for now</a>
+          <a class="button outline sm" href="#/exports">Skip for now</a>
         </div>
         <div>
           <h1 class="hero">Export your Apollo searches in three steps</h1>
           <p class="lead">SpiceStack saves the leads your Apollo search shows, and with Pro, whole searches larger than Apollo's 2,500 limit.</p>
         </div>
         <ol class="steps">
-          <li class="panel">
+          <li class="card">
             <span class="step-number">1</span>
             <h2>Pin SpiceStack</h2>
             <p class="muted">Click the puzzle piece next to the address bar, then the pin next to SpiceStack, so it is always one click away.</p>
           </li>
-          <li class="panel">
+          <li class="card">
             <span class="step-number">2</span>
             <h2>Open a people search</h2>
             <p class="muted">Set your filters in Apollo as usual. Choose Net New, Total or Saved; SpiceStack exports that table.</p>
             <a class="button primary fit" href="https://app.apollo.io/#/people" target="_blank" rel="noopener noreferrer">Open Apollo people search</a>
           </li>
-          <li class="panel" id="step-export">
+          <li class="card" id="step-export">
             <div class="step-head">
               <span class="step-number">
                 <span id="step-export-number">3</span>
@@ -188,7 +188,7 @@
             <p class="muted">The button sits at the bottom right of Apollo's page. Download as CSV, Excel or JSON.</p>
           </li>
         </ol>
-        <section class="panel stack" id="guide-large">
+        <section class="card" id="guide-large">
           <h2>Export a whole search over 2,500 results, in several tabs (Pro)</h2>
           <p class="muted">Apollo shows at most 2,500 results for one search. SpiceStack splits a larger search into batches by company size and exports several batches at the same time, each in its own Apollo tab.</p>
           <h3>Before you export</h3>
@@ -212,18 +212,18 @@
           <p class="muted">On the free plan the box offers only Leads to export, up to today's free leads (100 a day), in the tab you are on.</p>
         </section>
         <div class="two-col">
-          <section class="panel stack">
+          <section class="card">
             <h2>Free, or with an account</h2>
             <p class="muted">Free: 100 leads a day, with or without an account. An account keeps every export so you can download it any time.</p>
             <div class="row" id="welcome-signed-out">
               <a class="button primary" href="#/signup">Create an account</a>
-              <a class="button" href="#/signin">Sign in</a>
+              <a class="button outline" href="#/signin">Sign in</a>
             </div>
             <div class="row" id="welcome-signed-in" hidden>
               <a class="button primary" href="#/exports">Go to my exports</a>
             </div>
           </section>
-          <section class="panel stack">
+          <section class="card">
             <h2>Before you start</h2>
             <p class="muted">SpiceStack pages through your Apollo search for you. Apollo's terms do not allow automated collection, and Apollo can block or close an account. You use SpiceStack at your own risk. Not affiliated with Apollo.io.</p>
             <h3>What SpiceStack collects</h3>
@@ -274,20 +274,20 @@
       </aside>
 
       <main class="main">
-        <form id="connect-form" class="panel callout stack" method="post" action="#" novalidate hidden>
+        <form id="connect-form" class="card callout sd-page" method="post" action="#" novalidate hidden>
           <h2>Connect the SpiceStack extension</h2>
           <p id="connect-reason" class="muted"></p>
           <input id="connect-user" name="email" type="email" autocomplete="username" hidden />
-          <button type="button" id="connect-google" class="button google fit">Connect with Google</button>
+          <button type="button" id="connect-google" class="button outline google fit">Connect with Google</button>
           <div id="connect-with-password" class="stack">
             <label class="field">Password
-              <input id="connect-password" name="password" type="password" autocomplete="current-password" required />
+              <input id="connect-password" class="input" name="password" type="password" autocomplete="current-password" required />
             </label>
             <button type="submit" class="button primary fit">Connect extension</button>
           </div>
         </form>
 
-        <section id="view-exports" class="stack exports-page" hidden>
+        <section id="view-exports" class="stack sd-page" hidden>
           <div class="page-head">
             <h1>Exports</h1>
             <p class="muted">Every export from the extension. Click a large export to see its batches.</p>
@@ -359,13 +359,13 @@
             </div>
           </div>
           <!-- Offered at the moment of need: a signed-in free account with nothing left today. -->
-          <div id="upgrade-card" class="panel stack upgrade-card" hidden>
+          <div id="upgrade-card" class="card upgrade-card" hidden>
             <h2 id="upgrade-card-title">You've used today's 100 free leads</h2>
             <p class="muted">Pro has no daily limit and exports whole searches over 2,500 results, in up to 10 tabs. The free allowance resets at 00:00 UTC.</p>
             <button id="upgrade-card-button" class="button primary fit">Upgrade to Pro</button>
           </div>
-          <p id="filter-empty" class="panel muted" hidden>No exports match these filters.</p>
-          <div id="empty" class="panel stack" hidden>
+          <p id="filter-empty" class="card muted" hidden>No exports match these filters.</p>
+          <div id="empty" class="card" hidden>
             <h2>No exports yet</h2>
             <p class="muted">Open an Apollo people search, press "Export leads" at the bottom right, and the export appears here while it runs.</p>
             <a class="button primary fit" href="https://app.apollo.io/#/people" target="_blank" rel="noopener noreferrer">Open Apollo people search</a>
@@ -391,15 +391,19 @@
         <!-- Help: the welcome guide is moved here when signed in (placeWelcome in main.ts). -->
         <section id="view-help" hidden></section>
 
-        <section id="view-account" class="stack" hidden>
-          <h1>Account and plan</h1>
-          <div class="panel stack">
+        <section id="view-account" class="stack sd-page" hidden>
+          <div class="page-head">
+            <h1>Account and plan</h1>
+            <p class="muted">Your sign-in, your plan, and the extension in this browser.</p>
+          </div>
+          <div class="card">
+            <h2>Account</h2>
             <div class="row-between"><span class="muted">Email</span><strong id="account-email-detail"></strong></div>
             <div class="row-between"><span class="muted">Plan</span><span id="plan-status"></span></div>
             <div class="row-between"><span class="muted">Extension</span><span id="extension-status"></span></div>
           </div>
           <!-- Shown only when payments are on (GUMROAD in lib/config.ts); filled in by billing-view.ts. -->
-          <div id="billing" class="panel stack" hidden>
+          <div id="billing" class="card" hidden>
             <h2>Plan</h2>
             <div id="billing-free" class="stack" hidden>
               <p><strong>SpiceStack Pro</strong></p>
@@ -413,8 +417,8 @@
               <form id="license-form" class="stack" novalidate>
                 <label for="license-key" class="muted">Already bought Pro? Paste the license key from your Gumroad receipt.</label>
                 <div class="license-row">
-                  <input id="license-key" name="license-key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
-                  <button type="submit" id="activate-license" class="button fit">Activate</button>
+                  <input id="license-key" class="input" name="license-key" type="text" autocomplete="off" spellcheck="false" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+                  <button type="submit" id="activate-license" class="button outline">Activate</button>
                 </div>
               </form>
             </div>
@@ -422,29 +426,29 @@
               <div class="row-between"><span class="muted">Subscription</span><span id="billing-status"></span></div>
               <div class="row-between" id="billing-period-row"><span class="muted">Billing</span><span id="billing-period"></span></div>
               <div class="row-between" id="billing-date-row"><span class="muted">Pro until</span><span id="billing-date"></span></div>
-              <button id="manage-subscription" class="button fit">Manage subscription</button>
+              <button id="manage-subscription" class="button outline fit">Manage subscription</button>
             </div>
             <p id="billing-progress" class="muted" role="status"></p>
           </div>
           <!-- Kept quiet on purpose: deleting is rare and cannot be undone. The dialog asks to type DELETE. -->
-          <p class="quiet-zone"><button type="button" id="delete-account" class="button danger">Delete account</button></p>
+          <p class="quiet-zone"><button type="button" id="delete-account" class="button outline sm quiet">Delete account</button></p>
         </section>
 
         <footer class="muted">Not affiliated with Apollo.io. · <a href="https://labuyo.app/terms/" target="_blank" rel="noopener">Terms</a> · <a href="https://labuyo.app/privacy/" target="_blank" rel="noopener">Privacy</a> · <a href="./third-party-notices.txt" target="_blank" rel="noopener">Open-source licences</a></footer>
       </main>
     </div>
     <!-- Confirms Stop and Delete; filled in by dialog.ts. -->
-    <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+    <dialog id="confirm-dialog" class="dialog sd-page" aria-labelledby="confirm-title" aria-describedby="confirm-body">
       <div class="stack">
         <h2 id="confirm-title"></h2>
         <p id="confirm-body" class="muted"></p>
         <label class="field" id="confirm-typed-field" hidden>
           <span id="confirm-typed-label"></span>
-          <input id="confirm-typed" type="text" autocomplete="off" spellcheck="false" />
+          <input id="confirm-typed" class="input" type="text" autocomplete="off" spellcheck="false" />
         </label>
         <div class="row end">
-          <button type="button" id="confirm-keep" class="button"></button>
-          <button type="button" id="confirm-act" class="button danger"></button>
+          <button type="button" id="confirm-keep" class="button outline"></button>
+          <button type="button" id="confirm-act" class="button destructive"></button>
         </div>
       </div>
     </dialog>
