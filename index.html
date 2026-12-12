@@ -13,7 +13,7 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-0nkN3anG.js"></script>
+    <script type="module" crossorigin src="./assets/index-uB948vkZ.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-rvyVk2i_.css">
   </head>
   <body>
@@ -274,18 +274,12 @@
       </aside>
 
       <main class="main">
-        <form id="connect-form" class="card callout sd-page" method="post" action="#" novalidate hidden>
+        <!-- Shown only when the extension is not connected to this account; see connect.ts. -->
+        <section id="connect-box" class="card callout sd-page" hidden>
           <h2>Connect the SpiceStack extension</h2>
           <p id="connect-reason" class="muted"></p>
-          <input id="connect-user" name="email" type="email" autocomplete="username" hidden />
-          <button type="button" id="connect-google" class="button outline google fit">Connect with Google</button>
-          <div id="connect-with-password" class="stack">
-            <label class="field">Password
-              <input id="connect-password" class="input" name="password" type="password" autocomplete="current-password" required />
-            </label>
-            <button type="submit" class="button primary fit">Connect extension</button>
-          </div>
-        </form>
+          <button type="button" id="connect-button" class="button primary fit">Connect</button>
+        </section>
 
         <section id="view-exports" class="stack sd-page" hidden>
           <div class="page-head">
