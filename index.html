@@ -13,8 +13,8 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-BXIOlF1w.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-rvyVk2i_.css">
+    <script type="module" crossorigin src="./assets/index-DW27t7Kv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CzLkQ5P1.css">
   </head>
   <body>
     <div class="messages">
@@ -83,12 +83,12 @@
 
         <!-- Shown when an email link has expired or was already used. -->
         <form id="resend-form" class="stack" method="post" action="#" novalidate hidden>
-          <p class="muted">We will email you a new link to confirm your address.</p>
+          <p class="muted">We will email you a link to choose a password and sign in.</p>
           <label class="field">Email
             <input id="resend-email" class="input" name="email" type="email" autocomplete="username" required />
           </label>
-          <button type="submit" class="button primary">Send a new confirmation link</button>
-          <button type="button" id="resend-to-reset" class="button outline">Was it a password reset link?</button>
+          <button type="submit" class="button primary">Send a new link</button>
+          <a class="button outline" href="#/signin">Back to sign in</a>
         </form>
       </div>
       <a class="button outline sm" href="#/welcome">New to SpiceStack? See how it works</a>
@@ -456,7 +456,26 @@
           </div>
           <div class="card">
             <h2>Account</h2>
-            <div class="row-between"><span class="muted">Email</span><strong id="account-email-detail"></strong></div>
+            <div class="row-between"><span class="muted">Email</span><span class="detail-value"><strong id="account-email-detail"></strong><button type="button" id="change-email" class="button outline sm" aria-label="Change email">Change</button></span></div>
+            <form id="change-email-form" class="stack detail-form" method="post" action="#" novalidate hidden>
+              <label class="field">New email
+                <input id="change-email-new" class="input" name="email" type="email" autocomplete="email" required />
+              </label>
+              <p class="muted">We send a link to both your old and your new email. The change is made once you open both.</p>
+              <div class="row"><button type="submit" class="button primary">Send links</button><button type="button" class="button outline" data-close-details>Cancel</button></div>
+            </form>
+            <div class="row-between"><span class="muted">Password</span><span class="detail-value"><span id="password-state"></span><button type="button" id="change-password" class="button outline sm">Change</button></span></div>
+            <form id="change-password-form" class="stack detail-form" method="post" action="#" novalidate hidden>
+              <input id="change-password-user" name="email" type="email" autocomplete="username" hidden />
+              <label class="field" id="current-password-field">Current password
+                <input id="current-password" class="input" name="current-password" type="password" autocomplete="current-password" required />
+              </label>
+              <label class="field">New password (8 or more characters)
+                <input id="changed-password" class="input" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
+              </label>
+              <p class="muted">Other browsers are signed out when you save.</p>
+              <div class="row"><button type="submit" class="button primary">Save password</button><button type="button" class="button outline" data-close-details>Cancel</button><button type="button" id="forgot-current" class="button outline">Forgot it? Email me a link</button></div>
+            </form>
             <div class="row-between"><span class="muted">Plan</span><span id="plan-status"></span></div>
             <div class="row-between"><span class="muted">Extension</span><span id="extension-status"></span></div>
           </div>
