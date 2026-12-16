@@ -13,7 +13,7 @@
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-FHHFZjB4.js"></script>
+    <script type="module" crossorigin src="./assets/index-DI1Ir55L.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-BVzg-6Bp.css">
   </head>
   <body>
@@ -146,8 +146,8 @@
       </div>
     </div>
 
-    <!-- After a purchase without an account: #/setup with the license key, or the code and
-         password once signed in. See setup.ts. -->
+    <!-- After a purchase without an account, when the buyer was not signed in by itself:
+         #/setup with the license key. See setup.ts. -->
     <div id="setup-screen" class="center-screen sd-page" hidden>
       <div class="card auth-card">
         <span class="brand">
@@ -170,32 +170,6 @@
           <button type="submit" class="button primary">Continue</button>
           <a class="button outline" href="#/signin">Already set up? Sign in</a>
           <p class="muted small-note">Lost the key? Write to <a href="mailto:support@labuyo.app">support@labuyo.app</a> with your Gumroad order number.</p>
-        </form>
-
-        <form id="setup-form" class="stack" method="post" action="#" novalidate hidden>
-          <h1>You're in, and on Pro</h1>
-          <p>We emailed a code to <strong id="setup-email"></strong>. Enter it and choose a password, so you can sign in again later.</p>
-          <input id="setup-user" name="email" type="email" autocomplete="username" hidden />
-          <label class="field">Code from the email
-            <input id="setup-code" class="input" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required />
-          </label>
-          <label class="field">Password (8 or more characters)
-            <input id="setup-password" class="input" name="new-password" type="password" autocomplete="new-password" minlength="8" required />
-          </label>
-          <button type="submit" class="button primary">Finish</button>
-          <button type="button" id="setup-wrong-email" class="button outline">Wrong email? Change it</button>
-          <button type="button" id="setup-resend" class="button outline">Send a new code</button>
-          <button type="button" id="setup-later" class="button outline">Do this later</button>
-        </form>
-
-        <form id="setup-email-form" class="stack" method="post" action="#" novalidate hidden>
-          <h1>Change your email</h1>
-          <p class="muted">You will sign in with this email. We send a new code to it.</p>
-          <label class="field">Correct email
-            <input id="setup-new-email" class="input" name="email" type="email" autocomplete="email" required />
-          </label>
-          <button type="submit" class="button primary">Send code</button>
-          <button type="button" id="setup-keep-email" class="button outline">Keep the current email</button>
         </form>
       </div>
     </div>
@@ -331,11 +305,20 @@
       </aside>
 
       <main class="main">
-        <!-- Shown after "Do this later" on the setup screen; see setup.ts. -->
+        <!-- Right after a purchase: is the email typed at checkout right? See setup.ts. -->
         <section id="setup-box" class="card callout sd-page" hidden>
-          <h2>Finish setting up your account</h2>
-          <p class="muted">Confirm your email and choose a password, so you can sign in again later.</p>
-          <button type="button" id="setup-now" class="button primary fit">Finish setup</button>
+          <h2>Is this your email?</h2>
+          <p class="muted">Your receipts and sign-in links go to <strong id="setup-email"></strong>. If it is wrong, change it now.</p>
+          <div class="row" id="setup-email-buttons">
+            <button type="button" id="setup-email-right" class="button primary">Yes, it's right</button>
+            <button type="button" id="setup-wrong-email" class="button outline">Change it</button>
+          </div>
+          <form id="setup-email-form" class="stack" method="post" action="#" novalidate hidden>
+            <label class="field">Your email
+              <input id="setup-new-email" class="input" name="email" type="email" autocomplete="email" required />
+            </label>
+            <div class="row"><button type="submit" class="button primary">Save</button><button type="button" id="setup-keep-email" class="button outline">Cancel</button></div>
+          </form>
         </section>
 
         <!-- Shown only when the extension is not connected to this account; see connect.ts. -->
