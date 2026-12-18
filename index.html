@@ -7,14 +7,23 @@
     <title>SpiceStack</title>
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <!-- GitHub Pages cannot send headers, so the security policy is set here. Scripts and
+         styles come only from this site (plus the framing check below, by its hash); data
+         goes only to the SpiceStack database. A script injected into the page cannot run,
+         so it cannot hand the extension a stranger's sign-in. tests/dashboard-csp.test.ts
+         keeps the hash in step with the script. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-RHPILjRMe51CmfOJGU0fcQMwCg2npGjDnRTm+/qJkd8='; style-src 'self'; img-src 'self' data:; connect-src 'self' https://xhanzfkahsvgpnynsixe.supabase.co wss://xhanzfkahsvgpnynsixe.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
     <!-- GitHub Pages cannot send X-Frame-Options, so a framed copy (clickjacking) is
-         hidden here instead. A sandbox that blocks this script also blocks the app. -->
-    <style>html.framed{display:none!important}</style>
+         hidden instead (the html.framed rule is in style.css). A sandbox that blocks this
+         script also blocks the app. -->
     <script>
       if (window.top !== window.self) document.documentElement.classList.add('framed');
     </script>
-    <script type="module" crossorigin src="./assets/index-DI1Ir55L.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BVzg-6Bp.css">
+    <script type="module" crossorigin src="./assets/index-3WXYQTFB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BWvehczT.css">
   </head>
   <body>
     <div class="messages">
